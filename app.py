@@ -205,9 +205,9 @@ elif page == "Predictions":
     
     st.markdown("---")
     st.subheader("Model Information")
-    st.write(f"**Model Type:** Linear Regression")
+    st.write(f"**Model Type:** Random Forest Regressor")
     st.write(f"**Features:** Quantity, Discount, Category, Region")
     st.write(f"**Target:** Sales")
-    st.write(f"**Accuracy (R² Score):** 0.473")
+    st.write(f"**Accuracy (R² Score):** 0.835")
 
 # No code is needed here for Streamlit apps. Run using 'streamlit run app.py' in the terminal.
