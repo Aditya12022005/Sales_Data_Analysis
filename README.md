@@ -22,7 +22,7 @@ A comprehensive data analysis and machine learning web application for analyzing
 
 ## 🔗 Live App
 
-**Streamlit Cloud:** [https://salesdataanalysis-9btx6qgoktftq7uxvnweapp.streamlit.app](https://salesdataanalysis-9btx6qgoktftq7uxvnweapp.streamlit.app)
+**Streamlit Cloud:** [https://sales-data-analysis-prediction.streamlit.app](https://sales-data-analysis-prediction.streamlit.app)
 
 ## 🛠️ Tech Stack
 
