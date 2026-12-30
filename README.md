@@ -33,7 +33,6 @@ Many sales teams give high discounts to close orders quickly — without seeing 
 | **Top 3 Profitable States** | CA (`$76.4K`), NY (`$74.0K`), WA (`$33.4K`) | High-margin core territories (`16.7%` – `24.1%`) |
 | **Lowest 3 Profit States** | TX (`-$25.7K`), OH (`-$17.0K`), PA (`-$15.6K`) | High losses driven by high avg. discounts (`32.5%` – `37.0%`) |
 | **20% Discount Approval Cap** | `1,020` orders flagged (`1,393` lines) | Flagged lines currently lose `-$135.4K`; capping at 20% protects up to `+$219.2K` (`$286.4K` → `$505.6K`)* |
-| **ML Revenue Model** | `R² = 0.902` (`MAE = $15.38`) | Random Forest pipeline tested on unseen holdout data (`RMSE = $240.87`) |
 
 *\*Assumes constant unit cost and unchanged order volume after capping discounts. See **Assumptions** below.*
 
@@ -66,11 +65,11 @@ Every page updates automatically using the **Global Filters** in the left sideba
 - **Time-Series Decomposition:** Splits historical sales into **Observed**, **Trend**, **Seasonal**, and **Residual** components.
 - **Forecast Table:** Download the 12-month forecast schedule as CSV.
 
-### 5. Revenue Simulator
-- **Model Diagnostics:** Live `R²`, `MAE`, `RMSE`, and model type read straight from `model_pipeline.pkl`.
-- **Order Revenue Estimator:** Enter order details (category, sub-category, region, quantity, unit price, discount, ship mode, segment) to predict revenue and compare against gross list price (`Qty × Unit Price`).
+### 5. Revenue Simulator *(Learning Demo)*
+- **Pipeline Demo:** Demonstrates an end-to-end Scikit-Learn `ColumnTransformer` + `RandomForestRegressor` workflow inside Streamlit. *(Note: `Unit Price` is derived as `Sales / Quantity`, which introduces target leakage — therefore the ML score is intentionally omitted from headline KPIs and this tab should be read as an interactive learning demo rather than a production pricing model.)*
+- **Order Revenue Estimator:** Enter order details (category, sub-category, region, quantity, unit price, discount, ship mode, segment) to preview model output alongside the gross list-price reference (`Qty × Unit Price`).
 - **Discount Policy Simulator:** Shift global discounts (`-20 pp` to `+20 pp`) to view baseline vs. simulated revenue impact.
-- **Feature Attribution:** Bar chart showing the top 12 inputs driving the model's predictions.
+- **Feature Attribution:** Bar chart showing the top 12 inputs driving the demo model's outputs.
 
 ---
 
@@ -167,6 +166,7 @@ Then open `http://localhost:8501` in your browser. *(Always use `streamlit run a
 ## Assumptions & Transparency
 
 - **Discount Approval Rule:** Estimates `Gross Sales = Sales / (1 - Discount)` and `Cost = Sales - Profit`, then models capping discounts at the chosen threshold (`Capped Sales = Gross Sales × (1 - min(Discount, Cap))`). This assumes **constant unit cost and unchanged order volume**. In a real SAP Business One rollout, you would pilot the cap in one region first to measure any impact on sales conversion.
+- **Revenue Simulator Data Leakage Note:** In `src/data_loader.py`, `Unit Price` is calculated as `Sales / Quantity`, and `src/ml_pipeline.py` uses both `Unit Price` and `Quantity` to predict `Sales`. Because the target can be reconstructed from those inputs, `R²` is excluded from headline results and the tab is kept purely as an interactive demo.
 - **Planning Band:** The shaded band on the 12-month forecast represents a **`±15%` planning range**, not a formal statistical confidence interval.
 - **YoY KPI Deltas:** When **Fiscal Year** is set to `All`, delta badges compare the latest year (`FY2017`) against the prior year (`FY2016`).
 - **Source File Format:** `Superstore.xls` is stored as comma-separated text with `latin-1` encoding and read via `pandas.read_csv`.

@@ -1265,10 +1265,16 @@ elif page == "Demand Planning":
 # =========================================================
 elif page == "Revenue Simulator":
     render_shell_bar(
-        "MarginFlow / Predictive Pricing",
-        "ML Revenue Simulator",
-        "Estimate single-order revenue, test global discount policy shifts, and inspect feature attribution.",
+        "MarginFlow / Interactive Demo",
+        "Revenue Simulator (Learning Demo)",
+        "Interactive Scikit-Learn pipeline demo for order scenarios and discount sensitivity.",
         scope_badges,
+    )
+
+    render_insight_strip(
+        "<strong>Method Note (Data Leakage Disclosure):</strong> This tab is a <strong>learning demo</strong>, not a production ML benchmark. "
+        "In this dataset, <code>Unit Price = Sales / Quantity</code>, so the model inputs already contain the target relationship. "
+        "For real decision-making, use the <strong>Margin &amp; Discount Audit</strong> and <strong>Demand Planning</strong> views."
     )
 
     if model_payload is None:
@@ -1276,19 +1282,17 @@ elif page == "Revenue Simulator":
         st.stop()
 
     pipeline = model_payload["pipeline"]
-    metrics = model_payload["metrics"]
     importance_df = model_payload["feature_importance"].copy()
-    r2_val = float(metrics["r2"])
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi_card("R² Variance Explained", f"{r2_val:.3f}", f"{r2_val * 100:.1f}% fit", "positive", "Holdout test set", PALETTE["positive"])
+        render_kpi_card("Pipeline Status", "Demo Only", "Target leakage", "warning", "Unit Price derived", "#E9730C")
     with c2:
-        render_kpi_card("Mean Absolute Error", fmt_currency_exact(metrics["mae"]), "MAE", "neutral", "Avg. prediction gap", PALETTE["brand"])
-    with c3:
-        render_kpi_card("Root Mean Sq. Error", fmt_currency_exact(metrics["rmse"]), "RMSE", "neutral", "Outlier sensitivity", PALETTE["accent_violet"])
-    with c4:
         render_kpi_card("Model Architecture", "Random Forest", "100 trees", "neutral", "Scikit-Learn pipeline", PALETTE["navy"])
+    with c3:
+        render_kpi_card("Input Features", "8 fields", "3 num + 5 cat", "neutral", "Order attributes", PALETTE["brand"])
+    with c4:
+        render_kpi_card("Training Rows", f"{len(raw_df):,}", "80/20 split", "neutral", "Superstore extract", PALETTE["accent_violet"])
 
     st.markdown('<div class="spacer-md"></div>', unsafe_allow_html=True)
 
